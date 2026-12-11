@@ -1,0 +1,18 @@
+[package]
+name = "auraia-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94"
+
+[dependencies]
+cap-std = "=3.4.6"
+cap-fs-ext = "=3.4.6"
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.186"
+
+[dev-dependencies]
+tempfile = "=3.27.0"
