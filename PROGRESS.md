@@ -17,13 +17,14 @@ Le dossier initial ne contenait aucun dépôt Git exploitable. Le README de Life
 | `cargo test --locked --manifest-path src-tauri/Cargo.toml --workspace` | 12/12 sous Linux. Création et ouverture, persistance, version de schéma, refus des écrasements, changements de projet, terminal et confinement des fichiers |
 | `cargo clippy --locked --manifest-path src-tauri/Cargo.toml --workspace --all-targets -- -D warnings` | Réussi sous Linux |
 | `npm run tauri build -- --debug --no-bundle --ci` | Binaire natif Linux créé |
-| Démarrage natif Linux avec WebKitGTK | Démarrage constaté sous Xvfb avec les bibliothèques WebKitGTK relocalisées dans l’environnement de test. L’interface native a initialisé SQLite, schéma 1, avec `fr` et `dark` |
+| Parcours natif Linux avec WebKitGTK | Application démarrée sous Xvfb avec les bibliothèques WebKitGTK relocalisées pour le test. Le pont IPC a confirmé l’initialisation SQLite, la réouverture d’un projet, l’exploration, la lecture, le terminal et le rejet d’un chemin hors projet. Le changement de langue depuis l’interface a été vérifié dans SQLite |
 | `cargo build --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-gnu --features tauri/custom-protocol` | Compilation croisée réussie. `auraia.exe` identifié comme PE32+ x86-64 et `WebView2Loader.dll` produit |
+| `npm run tauri build -- --ci --debug --target x86_64-pc-windows-gnu --bundles nsis` | Installateur NSIS de débogage généré par compilation croisée. Charge utile x64, 7,54 Mio. Installation et signature Windows à valider |
+| `cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check` | Réussi |
 | `npm audit --omit=dev --audit-level=high` | Aucune vulnérabilité signalée par npm sur les dépendances d’exécution au moment du test |
 
 ## Vérifications restantes
 
-- Exécuter un parcours complet de création, d’ouverture et de redémarrage sous Windows 10 et Windows 11 avec WebView2 Evergreen.
+- Exécuter l’installateur et tester les dialogues graphiques de création et d’ouverture, puis redémarrer l’application sous Windows 10 et Windows 11 avec WebView2 Evergreen.
 - Mesurer la mémoire et le temps de démarrage sur un poste Windows de 8 Go.
-- L’exécutable Windows est issu d’une compilation croisée GNU. La configuration et les instructions de compilation MSVC et NSIS sont documentées dans le [README](README.md).
-- Les huit modules à venir restent indisponibles et les opérations sur les fichiers sont réservées au client desktop.
+- Générer et tester la version de production MSVC sur Windows. Les instructions figurent dans le [README](README.md).
